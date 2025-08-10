@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Analyzer - Sanjeevani AI</title>
+    <meta name="description" content="Upload and analyze your healthcare reports with AI-powered medical analysis. Get instant insights and recommendations.">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="assets/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="style-bootstrap.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="fas fa-stethoscope text-primary me-2"></i>
+                                        <span class="fw-bold">Sanjeevani AI</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="analyzer.html">Report Analyzer</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="partners.html">Partners</a>
+                    </li>
+                                          <li class="nav-item">
+                          <a class="nav-link" href="about.html">About</a>
+                      </li>
+                      
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Trust Banner -->
+    <div class="trust-banner">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <small class="text-muted">
+                        <i class="fas fa-check-circle text-success me-1"></i>
+                        Trusted by 1000+ Doctors Worldwide
+                    </small>
+                </div>
+                <div class="col-md-6 text-end">
+                    <small class="text-muted">
+                        <i class="fas fa-lock me-1"></i>
+                        Bank-Level Security
+                        <span class="mx-2">|</span>
+                        <i class="fas fa-user-md me-1"></i>
+                        Medical Grade AI
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container-fluid" style="padding-top: 120px;">
+        <div class="row">
+            <!-- Upload Section -->
+            <div class="col-lg-4 col-md-5">
+                <div class="upload-section">
+                    <div class="card shadow-sm">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-upload me-2"></i>
+                                Upload Medical Report
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <!-- File Upload Area -->
+                            <div class="upload-area" id="uploadArea">
+                                <div class="upload-content">
+                                    <i class="fas fa-file-plus fa-3x text-primary mb-3"></i>
+                                    <h6 class="text-muted">Drag & Drop your medical report here</h6>
+                                    <p class="text-muted small">or</p>
+                                    <button class="btn btn-primary btn-lg" onclick="document.getElementById('fileInput').click()">
+                                        Choose File
+                                    </button>
+                                    <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,.tiff,.bmp" style="display: none;">
+                                </div>
+                            </div>
+
+                            <!-- Security Badges -->
+                            <div class="security-badges mt-3">
+                                <div class="row text-center justify-content-center">
+                                    <div class="col-6 col-md-4">
+                                        <div class="trust-item">
+                                            <img src="assets/logos/hippa-compliance-logo.svg" 
+                                                 alt="HIPAA Compliance Logo" 
+                                                 class="partner-logo-img">
+                                            <p class="small mb-0">HIPAA Compliant</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-6 col-md-4">
+                                        <div class="trust-item">
+                                            <img src="assets/logos/iso-logo.svg" 
+                                                 alt="ISO Certification Logo" 
+                                                 class="partner-logo-img iso-logo-large">
+                                            <p class="small mb-0">ISO Certified</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Supported Formats -->
+                            <div class="supported-formats mt-3">
+                                <h6 class="mb-2">Supported Formats</h6>
+                                <div class="format-badges">
+                                    <span class="badge bg-primary me-1">PDF</span>
+                                    <span class="badge bg-success me-1">JPG</span>
+                                    <span class="badge bg-info me-1">PNG</span>
+                                    <span class="badge bg-warning me-1">TIFF</span>
+                                    <span class="badge bg-secondary">BMP</span>
+                                </div>
+                            </div>
+
+                            <!-- Progress Bar -->
+                            <div class="progress mt-3" id="progressBar" style="display: none;">
+                                <div class="progress-bar" role="progressbar" style="width: 0%"></div>
+                            </div>
+
+                            <!-- Status Message -->
+                            <div id="statusMessage" class="status-message" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis Results -->
+            <div class="col-lg-8 col-md-7">
+                <div class="results-section">
+                    <!-- Loading State -->
+                    <div id="loadingState" class="loading-state" style="display: none;">
+                        <div class="spinner-border text-primary mb-3" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <h5 class="text-muted">Analyzing your medical report...</h5>
+                        <p class="text-muted">Our AI is processing your report with medical-grade accuracy</p>
+                    </div>
+
+                    <!-- Results Display -->
+                    <div id="resultsContainer" style="display: none;">
+                        <!-- Summary Card -->
+                        <div class="card mb-4 shadow-sm">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-clipboard-check me-2"></i>
+                                    Analysis Summary
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="summaryContent"></div>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Analysis -->
+                        <div class="row">
+                            <!-- Key Findings -->
+                            <div class="col-lg-6 mb-4">
+                                <div class="card h-100 shadow-sm">
+                                    <div class="card-header bg-info text-white">
+                                        <h6 class="mb-0">
+                                            <i class="fas fa-search me-2"></i>
+                                            Key Findings
+                                        </h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="findingsContent"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Anomalies -->
+                            <div class="col-lg-6 mb-4">
+                                <div class="card h-100 shadow-sm">
+                                    <div class="card-header bg-warning text-dark">
+                                        <h6 class="mb-0">
+                                            <i class="fas fa-exclamation-triangle me-2"></i>
+                                            Anomalies Detected
+                                        </h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="anomaliesContent"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Risks and Recommendations -->
+                        <div class="row">
+                            <!-- Risks -->
+                            <div class="col-lg-6 mb-4">
+                                <div class="card h-100 shadow-sm">
+                                    <div class="card-header bg-danger text-white">
+                                        <h6 class="mb-0">
+                                            <i class="fas fa-shield-alt me-2"></i>
+                                            Health Risks
+                                        </h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="risksContent"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recommendations -->
+                            <div class="col-lg-6 mb-4">
+                                <div class="card h-100 shadow-sm">
+                                    <div class="card-header bg-primary text-white">
+                                        <h6 class="mb-0">
+                                            <i class="fas fa-lightbulb me-2"></i>
+                                            Recommendations
+                                        </h6>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="recommendationsContent"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="action-buttons text-center mb-4">
+                            <button class="btn btn-success btn-lg me-3" id="downloadReportBtn">
+                                <i class="fas fa-download me-2"></i>
+                                Download Report
+                            </button>
+                            <button class="btn btn-outline-primary btn-lg" id="newAnalysisBtn">
+                                <i class="fas fa-plus me-2"></i>
+                                New Analysis
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Welcome State -->
+                    <div id="welcomeState" class="text-center py-5">
+                        <div class="welcome-content">
+                            <i class="fas fa-stethoscope fa-4x text-primary mb-4"></i>
+                            <h3 class="text-dark mb-3">Professional Medical Report Analysis</h3>
+                            <p class="text-muted lead mb-4">
+                                Get instant, accurate medical insights powered by AI trained on millions of healthcare reports. 
+                                Our platform follows medical protocols and is validated by healthcare professionals.
+                            </p>
+                            
+                            <!-- Trust Indicators -->
+                            <div class="trust-indicators mb-4">
+                                <div class="row justify-content-center">
+                                    <div class="col-md-6 col-lg-4 mb-3">
+                                        <div class="trust-item">
+                                            <img src="assets/logos/hippa-compliance-logo.svg" 
+                                                 alt="HIPAA Compliance Logo" 
+                                                 class="partner-logo-img">
+                                            <h6>HIPAA Compliant</h6>
+                                            <small class="text-muted">Bank-level security</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-lg-4 mb-3">
+                                        <div class="trust-item">
+                                            <img src="assets/logos/iso-logo.svg" 
+                                                 alt="ISO Certification Logo" 
+                                                 class="partner-logo-img iso-logo-large">
+                                            <h6>ISO Certified</h6>
+                                            <small class="text-muted">Quality assured</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Interface -->
+    <div id="chatbotContainer" class="chatbot-container" style="display: none;">
+        <div class="chatbot-header">
+            <div class="d-flex align-items-center">
+                <button type="button" class="btn-close me-3" onclick="document.getElementById('chatbotContainer').style.display='none'"></button>
+                <h6 class="mb-0">
+                    <i class="fas fa-robot me-2 text-primary"></i>
+                    AI Report Assistant
+                </h6>
+            </div>
+        </div>
+        
+        <div class="chatbot-messages" id="chatbotMessages">
+            <!-- Messages will be added here dynamically -->
+        </div>
+        
+        <div class="chatbot-suggestions" id="chatbotSuggestions">
+            <!-- Suggested questions will be added here -->
+        </div>
+        
+        <div class="chatbot-input-container">
+            <div class="input-group">
+                <input type="text" 
+                       class="form-control" 
+                       id="chatbotInput" 
+                       placeholder="Ask a question about your report..."
+                       maxlength="500">
+                <button class="btn btn-primary" type="button" id="chatbotSendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Toggle Button -->
+    <button id="chatbotToggle" class="chatbot-toggle-btn" style="display: none;">
+        <i class="fas fa-robot"></i>
+        <span>Ask AI Assistant</span>
+    </button>
+
+    <!-- Error Modal -->
+    <div class="modal fade" id="errorModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Error</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="errorMessage"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+
+    <!-- Footer Map Injection for Analyzer Page Footer (Compact) -->
+    <script>
+      (function(){
+        var footer = document.querySelector('footer .container');
+        if(footer){
+          var wrapper = document.createElement('div');
+          wrapper.className = 'mb-4 d-flex justify-content-start';
+          wrapper.innerHTML = '<div class="footer-map">'+
+            '<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3494.518450689276!2d76.53961567529767!3d28.853193475544874!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d84ddac3da907%3A0x79ac48492e89ec85!2sIndian%20Institute%20Of%20Management%E2%80%93Rohtak%20(IIM%E2%80%93Rohtak)!5e0!3m2!1sen!2sin!4v1754856869906!5m2!1sen!2sin" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Sanjeevani AI Office Location"></iframe>'+
+            '</div>';
+          footer.appendChild(wrapper);
+        }
+      })();
+    </script>
+</body>
+</html>

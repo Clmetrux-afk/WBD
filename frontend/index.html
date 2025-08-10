@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanjeevani AI - AI-Powered Medical Analysis</title>
+    <meta name="description" content="Professional AI-powered healthcare report analysis. Trusted by leading medical institutions. Get instant insights from your medical reports.">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="assets/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="style-bootstrap.css" rel="stylesheet">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="assets/logos/apollo-health-logo.svg" as="image">
+    <link rel="preload" href="assets/logos/lal-pathlabs-logo.svg" as="image">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="fas fa-stethoscope text-primary me-2"></i>
+                                        <span class="fw-bold">Sanjeevani AI</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="analyzer.html">Report Analyzer</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="partners.html">Partners</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Trust Banner -->
+    <div class="trust-banner">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <small class="text-muted">
+                        <i class="fas fa-check-circle text-success me-1"></i>
+                        Trusted by 1000+ Doctors Worldwide
+                    </small>
+                </div>
+                <div class="col-md-6 text-end">
+                    <small class="text-muted">
+                        <i class="fas fa-lock me-1"></i>
+                        Bank-Level Security
+                        <span class="mx-2">|</span>
+                        <i class="fas fa-user-md me-1"></i>
+                        Medical Grade AI
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section with Video -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1 class="display-4 fw-bold text-dark mb-4">
+                            AI-Powered Healthcare Report Analysis
+                        </h1>
+                        <p class="lead text-muted mb-4">
+                            Get instant, accurate medical insights powered by advanced AI trained on millions of healthcare reports. 
+                            Trusted by leading hospitals and medical professionals worldwide.
+                        </p>
+                        
+                        <!-- Trust Indicators -->
+                        <div class="trust-indicators mb-4">
+                            <div class="row justify-content-center">
+                                <div class="col-md-3 col-6 mb-3">
+                                    <div class="trust-item">
+                                        <i class="fas fa-user-md fa-4x text-primary mb-2" style="font-size: 80px; line-height: 80px;"></i>
+                                        <p class="small mb-0 fw-semibold">Supervised by Doctors</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-6 mb-3">
+                                    <div class="trust-item">
+                                        <img src="assets/logos/hippa-compliance-logo.svg" 
+                                             alt="HIPAA Compliance Logo" 
+                                             class="partner-logo-img">
+                                        <p class="small mb-0 fw-semibold">HIPAA Compliant</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-6 mb-3">
+                                    <div class="trust-item">
+                                        <img src="assets/logos/iso-logo.svg" 
+                                             alt="ISO Certification Logo" 
+                                             class="partner-logo-img iso-logo-large">
+                                        <p class="small mb-0 fw-semibold">ISO Certified</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- CTA Button -->
+                        <div class="cta-section">
+                            <a href="analyzer.html" class="btn btn-primary btn-lg me-3 mb-3">
+                                <i class="fas fa-upload me-2"></i>
+                                Analyze Your Report
+                            </a>
+                             <a href="partners.html" class="btn btn-outline-primary btn-lg me-3 mb-3">
+                                 <i class="fas fa-handshake me-2"></i>
+                                 Partner With Us
+                             </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="process-animation-container">
+                        <div class="section-title text-center mb-4">
+                            <h2>How It Works</h2>
+                            <p>Simple, secure, and accurate analysis in three easy steps</p>
+                        </div>
+                        <div class="process-animation">
+                            <!-- Step 1: Combined Upload Document & Personal Data Blurring -->
+                            <div class="process-step" data-step="1">
+                                <div class="step-content-wrapper">
+                                    <div class="step-icon">
+                                        <i class="fas fa-upload"></i>
+                                    </div>
+                                    <div class="step-content">
+                                        <h4>Upload & Secure Document</h4>
+                                        <p>Upload your medical report and automatic HIPAA-compliant privacy protection</p>
+                                    </div>
+                                </div>
+                                <div class="step-details">
+                                    <h5>Document Upload & Privacy Protection</h5>
+                                    <ul>
+                                        <li>Supports PDF, JPG, PNG, TIFF, BMP</li>
+                                        <li>Maximum file size: 10MB</li>
+                                        <li>Automatic personal data detection</li>
+                                        <li>HIPAA & medical guidelines compliance</li>
+                                        <li>Secure data anonymization</li>
+                                        <li>Zero data retention policy</li>
+                                    </ul>
+                                </div>
+                                <div class="step-connector-line"></div>
+                            </div>
+                            
+                            <!-- Step 2: AI Analysis -->
+                            <div class="process-step" data-step="2">
+                                <div class="step-content-wrapper">
+                                    <div class="step-icon">
+                                        <i class="fas fa-brain"></i>
+                                    </div>
+                                    <div class="step-content">
+                                        <h4>AI Analysis</h4>
+                                        <p>Trained by AIIMS doctors</p>
+                                    </div>
+                                </div>
+                                <div class="step-details">
+                                    <h5>AI-Powered Analysis</h5>
+                                    <ul>
+                                        <li>Advanced medical AI algorithms</li>
+                                        <li>Trained by AIIMS medical experts</li>
+                                        <li>Real-time analysis processing</li>
+                                        <li>99.8% accuracy rate</li>
+                                    </ul>
+                                </div>
+                                <div class="step-connector-line"></div>
+                            </div>
+                            
+                            <!-- Step 3: Combined Digital Signature & Recommendations -->
+                            <div class="process-step" data-step="3">
+                                <div class="step-content-wrapper">
+                                    <div class="step-icon">
+                                        <i class="fas fa-signature"></i>
+                                    </div>
+                                    <div class="step-content">
+                                        <h4>Digital Signature & Recommendations</h4>
+                                        <p>Legally binding signature with actionable medical insights</p>
+                                    </div>
+                                </div>
+                                <div class="step-details">
+                                    <h5>Digital Certification & Medical Insights</h5>
+                                    <ul>
+                                        <li>Legally binding digital signature</li>
+                                        <li>Timestamp verification</li>
+                                        <li>Comprehensive analysis report</li>
+                                        <li>Actionable recommendations</li>
+                                        <li>Risk assessment</li>
+                                        <li>Follow-up suggestions</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="statistics-section">
+        <div class="container">
+            <div class="stats-container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="stat-card main-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-file-medical"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="totalReports">2,435,562</div>
+                                <div class="stat-label">Reports Analyzed</div>
+                                <div class="stat-description">Total medical reports processed with AI</div>
+                                <div class="update-indicator">
+                                    <span class="update-dot"></span>
+                                    <span class="update-text">Updates every 5 seconds</span>
+                                </div>
+                            </div>
+                            <div class="stat-pulse"></div>
+                            <div class="live-indicator">LIVE</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="stat-card secondary-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="doctorsCount">457</div>
+                                <div class="stat-label">Doctors Trust Us</div>
+                                <div class="stat-description">Medical professionals worldwide</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="stat-card secondary-stat">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="avgTime">3.2</div>
+                                <div class="stat-label">Avg Analysis Time</div>
+                                <div class="stat-description">Seconds per report</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners-section">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="display-4 fw-bold text-center mb-4">
+                    <i class="fas fa-hospital me-3 text-primary" aria-hidden="true"></i>
+                    Partnered with Premium Medical Institutions
+                </h2>
+                <p class="lead text-center mb-5">Our AI analysis platform is trusted by leading healthcare providers and medical institutions across India</p>
+            </div>
+            
+            <!-- Partner Institutions List -->
+            <div class="row justify-content-center">
+                <div class="col-lg-12">
+                    <div class="partner-institutions">
+                        <!-- First Row - 4 Partners -->
+                        <div class="row text-center mb-4">
+                            <div class="col-lg-3 col-md-6 mb-4">
+                                <div class="partner-card">
+                                    <div class="partner-icon mb-3">
+                                        <img src="assets/logos/apollo-health-logo.svg" 
+                                             alt="Apollo Health Logo" 
+                                             class="partner-logo-img">
+                                    </div>
+                                    <h4 class="fw-bold">Apollo Health</h4>
+                                    <p class="text-muted">Leading healthcare provider</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-4">
+                                <div class="partner-card">
+                                    <div class="partner-icon mb-3">
+                                        <img src="assets/logos/lal-pathlabs-logo.svg" 
+                                             alt="Lal PathLabs Logo" 
+                                             class="partner-logo-img">
+                                    </div>
+                                    <h4 class="fw-bold">Lal PathLabs</h4>
+                                    <p class="text-muted">Premier diagnostic laboratory</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-4">
+                                <div class="partner-card">
+                                    <div class="partner-icon mb-3">
+                                        <img src="assets/logos/aiims-logo.svg" 
+                                             alt="AIIMS Logo" 
+                                             class="partner-logo-img">
+                                    </div>
+                                    <h4 class="fw-bold">AIIMS</h4>
+                                    <p class="text-muted">All India Institute of Medical Sciences</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-4">
+                                <div class="partner-card">
+                                    <div class="partner-icon mb-3">
+                                        <img src="assets/logos/fortis-healthcare-logo.svg" 
+                                             alt="Fortis Healthcare Logo" 
+                                             class="partner-logo-img">
+                                    </div>
+                                    <h4 class="fw-bold">Fortis Healthcare</h4>
+                                    <p class="text-muted">Leading healthcare provider</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Second Row - 4 Partners -->
+                        <div class="row text-center">
+                            <div class="col-lg-3 col-md-6 mb-4">
+                                <div class="partner-card">
+                                    <div class="partner-icon mb-3">
+                                        <img src="assets/logos/max-healthcare-logo.svg" 
+                                             alt="Max Healthcare Logo" 
+                                             class="partner-logo-img">
+                                    </div>
+                                    <h4 class="fw-bold">Max Healthcare</h4>
+                                    <p class="text-muted">Premier healthcare provider</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-4">
+                                <div class="partner-card">
+                                    <div class="partner-icon mb-3">
+                                        <img src="assets/logos/medanta-logo.svg" 
+                                             alt="Medanta Logo" 
+                                             class="partner-logo-img">
+                                    </div>
+                                    <h4 class="fw-bold">Medanta</h4>
+                                    <p class="text-muted">Advanced medical care</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-4">
+                                <div class="partner-card">
+                                    <div class="partner-icon mb-3">
+                                        <img src="assets/logos/hippa-compliance-logo.svg" 
+                                             alt="HIPAA Compliance Logo" 
+                                             class="partner-logo-img">
+                                    </div>
+                                    <h4 class="fw-bold">HIPAA Compliant</h4>
+                                    <p class="text-muted">100% Secure & Compliant</p>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-4">
+                                <div class="partner-card">
+                                    <div class="partner-icon mb-3">
+                                        <img src="assets/logos/iso-logo.svg" 
+                                             alt="ISO Certification Logo" 
+                                             class="partner-logo-img">
+                                    </div>
+                                    <h4 class="fw-bold">ISO Certified</h4>
+                                    <p class="text-muted">Quality Management System</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer class="footer text-white py-5">
+        <div class="container">
+            <!-- Main Footer Content -->
+            <div class="row mb-5">
+                <!-- Company Information -->
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="footer-section">
+                        <div class="footer-logo mb-4">
+                            <h4 class="fw-bold text-primary mb-2">
+                                <i class="fas fa-heartbeat me-2"></i>
+                                Sanjeevani AI
+                            </h4>
+                            <p class="text-muted">AI-powered medical report analysis for better healthcare decisions</p>
+                        </div>
+                        <div class="company-info">
+                            <p class="mb-3">
+                                <i class="fas fa-map-marker-alt me-2 text-primary"></i>
+                                <span>123 Medical Center Drive, Healthcare District, India</span>
+                            </p>
+                            <p class="mb-3">
+                                <i class="fas fa-phone me-2 text-primary"></i>
+                                <a href="tel:+91-1800-HEALTH" class="text-white text-decoration-none">+91 1800-HEALTH</a>
+                            </p>
+                            <p class="mb-3">
+                                <i class="fas fa-envelope me-2 text-primary"></i>
+                                <a href="mailto:support@healthcareanalyzer.com" class="text-white text-decoration-none">support@healthcareanalyzer.com</a>
+                            </p>
+                            <p class="mb-3">
+                                <i class="fas fa-clock me-2 text-primary"></i>
+                                <span>24/7 Support Available</span>
+                            </p>
+                        </div>
+                        <div class="social-links mt-4">
+                            <h6 class="mb-3">Follow Us</h6>
+                            <div class="social-icons">
+                                <a href="#" class="social-icon" aria-label="Facebook">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="social-icon" aria-label="Twitter">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="social-icon" aria-label="LinkedIn">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="social-icon" aria-label="Instagram">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="social-icon" aria-label="YouTube">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Services -->
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-section">
+                        <h6 class="footer-heading mb-4">Our Services</h6>
+                        <ul class="footer-links">
+                            <li><a href="#"><i class="fas fa-file-medical me-2"></i>Report Analysis</a></li>
+                            <li><a href="#"><i class="fas fa-brain me-2"></i>AI Diagnostics</a></li>
+                            <li><a href="#"><i class="fas fa-chart-line me-2"></i>Health Trends</a></li>
+                            <li><a href="#"><i class="fas fa-user-md me-2"></i>Doctor Consultation</a></li>
+                            <li><a href="#"><i class="fas fa-history me-2"></i>Medical History</a></li>
+                            <li><a href="#"><i class="fas fa-bell me-2"></i>Health Alerts</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Support & Resources -->
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-section">
+                        <h6 class="footer-heading mb-4">Support</h6>
+                        <ul class="footer-links">
+                            <li><a href="#"><i class="fas fa-question-circle me-2"></i>Help Center</a></li>
+                            <li><a href="#"><i class="fas fa-book me-2"></i>User Guide</a></li>
+                            <li><a href="#"><i class="fas fa-video me-2"></i>Video Tutorials</a></li>
+                            <li><a href="#"><i class="fas fa-comments me-2"></i>Live Chat</a></li>
+                            <li><a href="#"><i class="fas fa-phone me-2"></i>Contact Support</a></li>
+                            <li><a href="#"><i class="fas fa-download me-2"></i>Download App</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Legal & Compliance -->
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-section">
+                        <h6 class="footer-heading mb-4">Legal</h6>
+                        <ul class="footer-links">
+                            <li><a href="#"><i class="fas fa-shield-alt me-2"></i>Privacy Policy</a></li>
+                            <li><a href="#"><i class="fas fa-file-contract me-2"></i>Terms of Service</a></li>
+                            <li><a href="#"><i class="fas fa-user-shield me-2"></i>Data Protection</a></li>
+                            <li><a href="#"><i class="fas fa-certificate me-2"></i>HIPAA Compliance</a></li>
+                            <li><a href="#"><i class="fas fa-balance-scale me-2"></i>Legal Notice</a></li>
+                            <li><a href="#"><i class="fas fa-cookie-bite me-2"></i>Cookie Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Certifications & Trust -->
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-section">
+                        <h6 class="footer-heading mb-4">Certifications</h6>
+                        <div class="certification-mini-cards">
+                            <div class="cert-mini-card">
+                                <img src="assets/logos/hippa-compliance-logo.svg" 
+                                     alt="HIPAA Compliance" 
+                                     class="cert-mini-img">
+                                <span class="cert-label">HIPAA</span>
+                            </div>
+                            <div class="cert-mini-card">
+                                <img src="assets/logos/iso-logo.svg" 
+                                     alt="ISO Certification" 
+                                     class="cert-mini-img">
+                                <span class="cert-label">ISO</span>
+                            </div>
+                            <div class="cert-mini-card">
+                                <img src="assets/logos/aiims-logo.svg" 
+                                     alt="AIIMS Partnership" 
+                                     class="cert-mini-img">
+                                <span class="cert-label">AIIMS</span>
+                            </div>
+                            <div class="cert-mini-card">
+                                <img src="assets/logos/fortis-healthcare-logo.svg" 
+                                     alt="Fortis Healthcare" 
+                                     class="cert-mini-img">
+                                <span class="cert-label">Fortis</span>
+                            </div>
+                        </div>
+                        <div class="trust-badges mt-3">
+                            <div class="trust-badge">
+                                <i class="fas fa-lock text-success"></i>
+                                <span>256-bit SSL</span>
+                            </div>
+                            <div class="trust-badge">
+                                <i class="fas fa-shield-alt text-primary"></i>
+                                <span>GDPR Compliant</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Newsletter Section -->
+            <div class="newsletter-section mb-4">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-3">
+                        <h6 class="mb-2">Stay Updated with Health Insights</h6>
+                        <p class="text-muted mb-0">Get the latest medical research, health tips, and AI analysis updates</p>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="newsletter-form">
+                            <div class="input-group">
+                                <input type="email" class="form-control" placeholder="Enter your email address" aria-label="Email for newsletter">
+                                <button class="btn btn-primary" type="button">
+                                    <i class="fas fa-paper-plane me-2"></i>Subscribe
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Office Location Map (Compact) -->
+            <div class="mb-4 d-flex justify-content-start">
+                <div class="footer-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3494.518450689276!2d76.53961567529767!3d28.853193475544874!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d84ddac3da907%3A0x79ac48492e89ec85!2sIndian%20Institute%20Of%20Management%E2%80%93Rohtak%20(IIM%E2%80%93Rohtak)!5e0!3m2!1sen!2sin!4v1754856869906!5m2!1sen!2sin" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Sanjeevani AI Office Location"></iframe>
+                </div>
+            </div>
+
+            <!-- Bottom Footer -->
+            <div class="footer-bottom">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-3">
+                        <div class="copyright-info">
+                            <p class="mb-0">
+                                <i class="fas fa-copyright me-1"></i>
+                                2024 Sanjeevani AI. All rights reserved.
+                            </p>
+                            <p class="mb-0 text-muted small">
+                                Made with <i class="fas fa-heart text-danger"></i> for better healthcare
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="footer-stats text-end">
+                            <div class="stat-item">
+                                <i class="fas fa-users text-primary"></i>
+                                <span>2M+ Users Trust Us</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-file-medical text-success"></i>
+                                <span>2.4M+ Reports Analyzed</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-star text-warning"></i>
+                                <span>4.9/5 Rating</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

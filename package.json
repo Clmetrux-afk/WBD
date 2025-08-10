@@ -1,0 +1,39 @@
+{
+  "name": "healthcare-report-analyzer",
+  "version": "1.0.0",
+  "description": "AI-powered healthcare report analysis using Vertex AI",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "test": "node test.js",
+    "setup": "node setup.js",
+    "build": "echo 'No build step required'"
+  },
+  "keywords": [
+    "healthcare",
+    "ai",
+    "medical",
+    "analysis",
+    "vertex-ai",
+    "ocr",
+    "pdf"
+  ],
+  "author": "Healthcare Report Analyzer",
+  "license": "MIT",
+  "dependencies": {
+    "@google-cloud/vertexai": "^1.10.0",
+    "@google-cloud/vision": "^5.3.3",
+    "@google/generative-ai": "^0.2.1",
+    "bootstrap": "^5.3.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.1",
+    "pdf-parse": "^1.1.1",
+    "tesseract.js": "^4.1.1"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
