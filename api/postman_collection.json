@@ -1,0 +1,74 @@
+{
+  "info": {
+    "name": "Healthcare Report Analyzer API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Postman collection for Healthcare Report Analyzer API"
+  },
+  "item": [
+    {
+      "name": "Health (root)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "API Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+    },
+    {
+      "name": "Supported Formats",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/supported-formats" }
+    },
+    {
+      "name": "Analyze",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/analyze",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "x-api-key", "value": "{{xApiKey}}" }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "file", "type": "file", "src": [] }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Chatbot Ask",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/chatbot/ask",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-api-key", "value": "{{xApiKey}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"question\": \"What are the key findings?\",\n  \"reportAnalysis\": { },\n  \"extractedText\": \"\",\n  \"conversationHistory\": []\n}"
+        }
+      }
+    },
+    {
+      "name": "Chatbot Suggestions",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/chatbot/suggestions",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "x-api-key", "value": "{{xApiKey}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reportAnalysis\": { }\n}"
+        }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "https://YOUR_SERVICE.onrender.com" },
+    { "key": "xApiKey", "value": "", "type": "string" }
+  ]
+}
+
+

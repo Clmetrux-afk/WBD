@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const crypto = require('crypto');
 const fs = require('fs');
 const os = require('os');
 require('dotenv').config();
@@ -33,6 +34,52 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 
+// Optional API key middleware (enabled when REQUIRE_API_KEY=true and API_KEY is set)
+function requireApiKey(req, res, next) {
+  try {
+    const mustRequire = String(process.env.REQUIRE_API_KEY || '').toLowerCase() === 'true';
+    const serverApiKey = process.env.API_KEY || '';
+    const serverApiKeyHash = (process.env.API_KEY_SHA256 || '').toLowerCase();
+    const usingHash = Boolean(serverApiKeyHash);
+
+    if (!mustRequire || (!serverApiKey && !serverApiKeyHash)) {
+      return next();
+    }
+
+    const headerKey = req.header('x-api-key');
+    const authHeader = req.header('authorization') || '';
+    const bearerKey = authHeader.toLowerCase().startsWith('bearer ')
+      ? authHeader.slice(7).trim()
+      : '';
+
+    const provided = headerKey || bearerKey;
+
+    if (usingHash) {
+      if (!provided) {
+        return res.status(401).json({
+          success: false,
+          error: 'Unauthorized: missing or invalid API key',
+          hint: 'Provide x-api-key header or Authorization: Bearer <API_KEY>'
+        });
+      }
+      const hash = crypto.createHash('sha256').update(provided, 'utf8').digest('hex').toLowerCase();
+      if (hash === serverApiKeyHash) {
+        return next();
+      }
+    } else if (provided && serverApiKey && provided === serverApiKey) {
+      return next();
+    }
+
+    return res.status(401).json({
+      success: false,
+      error: 'Unauthorized: missing or invalid API key',
+      hint: 'Provide x-api-key header or Authorization: Bearer <API_KEY>'
+    });
+  } catch (e) {
+    return res.status(401).json({ success: false, error: 'Unauthorized' });
+  }
+}
+
 // Prepare Google credentials if provided as raw JSON in env (for Render/Railway)
 try {
   const rawCreds = process.env.GOOGLE_APPLICATION_CREDENTIALS;
@@ -55,9 +102,12 @@ app.use(express.static(path.join(__dirname, '../frontend')));
 
 // Import routes
 const analyzeRoute = require('./routes/analyzeRoute');
+const adminKeysRoute = require('./routes/adminKeysRoute');
 
-// API routes
-app.use('/api', analyzeRoute);
+// API routes (with optional API key enforcement)
+app.use('/api', requireApiKey, analyzeRoute);
+// Admin routes for API key management (protected by ADMIN_SECRET header)
+app.use('/admin', adminKeysRoute);
 
 // Health check endpoint
 app.get('/health', (req, res) => {

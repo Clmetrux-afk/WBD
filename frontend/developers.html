@@ -62,6 +62,7 @@
         <h1 class="display-5 fw-bold mb-3">Developer Integration</h1>
         <p class="text-muted lead mb-4" style="font-family: 'Inter', sans-serif; font-weight: 400;">Simple REST API to submit medical reports and receive structured analysis. Use our ready snippets to integrate in minutes.</p>
 
+
         <!-- Step-by-step Integration Guide -->
         <div class="row g-4 mb-2">
           <div class="col-12">
@@ -69,17 +70,62 @@
               <div class="card-header bg-primary text-white"><i class="fas fa-list-check me-2"></i>Integration Guide</div>
               <div class="card-body">
                 <ol class="mb-0">
-                  <li class="mb-2"><strong>Get your Base URL</strong>: local <code>http://localhost:3000</code> or your hosted URL (e.g., <code>https://YOUR_SERVICE.onrender.com</code>).</li>
-                  <li class="mb-2"><strong>Choose Authentication</strong>: Demo is open. For production, request an API key and send <code>Authorization: Bearer YOUR_API_KEY</code>.</li>
-                  <li class="mb-2"><strong>Prepare the File</strong>: PDF/JPG/PNG/TIFF/BMP, ≤ 10MB. Name the form field <code>file</code>.</li>
-                  <li class="mb-2"><strong>Call Analyze</strong>: <code>POST /api/analyze</code> with <em>multipart/form-data</em>. See Quick Start snippets below.</li>
-                  <li class="mb-2"><strong>Use the Response</strong>: Read <code>analysis.summary</code>, <code>keyFindings</code>, <code>risks</code>, <code>recommendations</code>. Persist <code>reportId</code> for audit and chatbot context.</li>
-                  <li class="mb-2"><strong>Chatbot (optional)</strong>: <code>POST /api/chatbot/ask</code> with the previous analysis to get concise answers for your users.</li>
-                  <li class="mb-2"><strong>Webhooks (optional)</strong>: For async/batch flows, provide a webhook URL and shared secret. Verify <code>X-SJA-Signature</code> (HMAC SHA‑256) on raw body.</li>
-                  <li class="mb-2"><strong>Handle Errors</strong>: Implement retries on 5xx/timeouts and handle statuses (400/401/408/413/415). See Errors & Status Codes below.</li>
-                  <li class="mb-2"><strong>Security</strong>: Store API keys server‑side; never expose them in browser apps. Log only non‑PHI where possible.</li>
-                  <li class="mb-0"><strong>Go Live</strong>: Set CORS (optional), monitor <code>/health</code>, and track request IDs in logs for support.</li>
+                  <li class="mb-2"><strong>Base URL</strong>: <code>http://localhost:3000</code> or your hosted URL.</li>
+                  <li class="mb-2"><strong>Create key</strong>: Use the generator below or <code>POST /admin/keys</code> (raw shown once).</li>
+                  <li class="mb-2"><strong>Server env</strong>: <code>REQUIRE_API_KEY=true</code> and set <code>API_KEY</code> (dev) or <code>API_KEY_SHA256</code> (preferred). Set <code>ADMIN_SECRET</code>.</li>
+                  <li class="mb-2"><strong>Upload</strong>: <code>POST /api/analyze</code> (multipart <code>file</code>), ≤ 10MB, include <code>x-api-key</code>.</li>
+                  <li class="mb-2"><strong>Read</strong>: Use <code>analysis.summary</code>, <code>keyFindings</code>, <code>risks</code>, <code>recommendations</code>.</li>
+                  <li class="mb-0"><strong>Errors</strong>: 400/401/408/413/415; retry 5xx/timeouts with backoff.</li>
                 </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generate Test API Key (immediately after Integration Guide) -->
+        <div class="row g-4 mb-3">
+          <div class="col-12">
+            <div class="card h-100" id="generate-api-key">
+              <div class="card-header bg-primary text-white"><i class="fas fa-flask me-2"></i>Generate Test API Key</div>
+              <div class="card-body">
+                <p class="mb-2">Create a test API key for staging/sandbox. Then set it on the server and use it in requests.</p>
+                <div class="input-group mb-2">
+                  <input id="testApiKey" type="text" class="form-control" placeholder="Click Generate to create a test key" readonly>
+                  <button id="copyTestKeyBtn" class="btn btn-outline-secondary" type="button"><i class="fas fa-copy"></i> Copy</button>
+                  <button id="generateTestKeyBtn" class="btn btn-primary" type="button"><i class="fas fa-wand-magic-sparkles"></i> Generate</button>
+                </div>
+                <p class="mb-2"><strong>Setup on server</strong></p>
+                <pre class="bg-light p-3 rounded small mb-3" data-filename=".env">REQUIRE_API_KEY=true
+# Option A (simple, dev only):
+API_KEY=&lt;paste_generated_key_here&gt;
+# Option B (preferred for prod): store only the SHA‑256 hash, not the raw key
+# Compute once:  echo -n '&lt;paste_generated_key_here&gt;' | sha256sum
+API_KEY_SHA256=&lt;sha256_hex_digest&gt;</pre>
+                <p class="mb-2"><strong>Server-managed keys (optional)</strong></p>
+                <pre class="bg-light p-3 rounded small mb-3" data-filename="Admin endpoints"># Set admin secret in env (server only)
+ADMIN_SECRET=your-strong-admin-secret
+
+# Create key (returns raw once)
+curl -X POST "https://YOUR_SERVICE.onrender.com/admin/keys" \
+  -H "x-admin-secret: your-strong-admin-secret"
+
+# List keys (masked)
+curl -X GET  "https://YOUR_SERVICE.onrender.com/admin/keys" \
+  -H "x-admin-secret: your-strong-admin-secret"
+
+# Revoke key by id
+curl -X DELETE "https://YOUR_SERVICE.onrender.com/admin/keys/<id>" \
+  -H "x-admin-secret: your-strong-admin-secret"</pre>
+                <ul class="small text-muted">
+                  <li>Local: update your <code>.env</code> then restart the server.</li>
+                  <li>Render/Vercel/Fly: set <code>REQUIRE_API_KEY=true</code> and <code>API_KEY</code> in the dashboard, then redeploy.</li>
+                </ul>
+                <p class="mb-2"><strong>Use in requests</strong></p>
+                <pre class="bg-light p-3 rounded small mb-2" data-filename="curl.sh">curl -X GET "https://YOUR_SERVICE.onrender.com/api/health" \
+-H "x-api-key: &lt;paste_generated_key_here&gt;"</pre>
+                <pre class="bg-light p-3 rounded small mb-0" data-filename="curl-upload.sh">curl -X POST "https://YOUR_SERVICE.onrender.com/api/analyze" \
+-H "x-api-key: &lt;paste_generated_key_here&gt;" \
+-F "file=@/path/to/report.pdf"</pre>
               </div>
             </div>
           </div>
@@ -165,7 +211,7 @@ Content-Type: application/json
               <div class="card-header bg-primary text-white"><i class="fas fa-shield-alt me-2"></i>Auth & Usage</div>
               <div class="card-body">
                 <ul class="mb-3">
-                  <li><strong>Auth</strong>: Demo endpoints are open. For production keys and SLAs, contact support.</li>
+                  <li><strong>Auth</strong>: Demo endpoints are open. For production or staging, enable API key auth and send <code>x-api-key</code> or <code>Authorization: Bearer &lt;KEY&gt;</code>.</li>
                   <li><strong>CORS</strong>: Same-origin on our hosted domain; server allows Render domains by default.</li>
                   <li><strong>Privacy</strong>: No data retention by default; submit only necessary information.</li>
                 </ul>
@@ -248,6 +294,56 @@ app.listen(3000, () => console.log('Webhook server listening on 3000'));</pre>
             </div>
           </div>
         </div>
+        
+        <!-- Generate Test API Key (immediately after Integration Guide, inside container) -->
+        <div class="row g-4 mb-3">
+          <div class="col-12">
+            <div class="card h-100" id="generate-api-key">
+              <div class="card-header bg-primary text-white"><i class="fas fa-flask me-2"></i>Generate Test API Key</div>
+              <div class="card-body">
+                <p class="mb-2">Create a test API key for staging/sandbox. Then set it on the server and use it in requests.</p>
+                <div class="input-group mb-2">
+                  <input id="testApiKey" type="text" class="form-control" placeholder="Click Generate to create a test key" readonly>
+                  <button id="copyTestKeyBtn" class="btn btn-outline-secondary" type="button"><i class="fas fa-copy"></i> Copy</button>
+                  <button id="generateTestKeyBtn" class="btn btn-primary" type="button"><i class="fas fa-wand-magic-sparkles"></i> Generate</button>
+                </div>
+                <p class="mb-2"><strong>Setup on server</strong></p>
+                <pre class="bg-light p-3 rounded small mb-3" data-filename=".env">REQUIRE_API_KEY=true
+# Option A (simple, dev only):
+API_KEY=&lt;paste_generated_key_here&gt;
+# Option B (preferred for prod): store only the SHA‑256 hash, not the raw key
+# Compute once:  echo -n '&lt;paste_generated_key_here&gt;' | sha256sum
+API_KEY_SHA256=&lt;sha256_hex_digest&gt;</pre>
+                <p class="mb-2"><strong>Server-managed keys (optional)</strong></p>
+                <pre class="bg-light p-3 rounded small mb-3" data-filename="Admin endpoints"># Set admin secret in env (server only)
+ADMIN_SECRET=your-strong-admin-secret
+
+# Create key (returns raw once)
+curl -X POST "https://YOUR_SERVICE.onrender.com/admin/keys" \
+  -H "x-admin-secret: your-strong-admin-secret"
+
+# List keys (masked)
+curl -X GET  "https://YOUR_SERVICE.onrender.com/admin/keys" \
+  -H "x-admin-secret: your-strong-admin-secret"
+
+# Revoke key by id
+curl -X DELETE "https://YOUR_SERVICE.onrender.com/admin/keys/<id>" \
+  -H "x-admin-secret: your-strong-admin-secret"</pre>
+                <ul class="small text-muted">
+                  <li>Local: update your <code>.env</code> then restart the server.</li>
+                  <li>Render/Vercel/Fly: set <code>REQUIRE_API_KEY=true</code> and <code>API_KEY</code> in the dashboard, then redeploy.</li>
+                </ul>
+                <p class="mb-2"><strong>Use in requests</strong></p>
+                <pre class="bg-light p-3 rounded small mb-2" data-filename="curl.sh">curl -X GET "https://YOUR_SERVICE.onrender.com/api/health" \
+-H "x-api-key: &lt;paste_generated_key_here&gt;"</pre>
+                <pre class="bg-light p-3 rounded small mb-0" data-filename="curl-upload.sh">curl -X POST "https://YOUR_SERVICE.onrender.com/api/analyze" \
+-H "x-api-key: &lt;paste_generated_key_here&gt;" \
+-F "file=@/path/to/report.pdf"</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -388,6 +484,47 @@ def analyze_report(path, base_url, api_key=None):
         wrapper.appendChild(toolbar);
         wrapper.appendChild(pre);
       });
+    })();
+
+    // Generate Test API Key UI logic
+    (function () {
+      const input = document.getElementById('testApiKey');
+      const genBtn = document.getElementById('generateTestKeyBtn');
+      const copyBtn = document.getElementById('copyTestKeyBtn');
+      if (!input || !genBtn || !copyBtn) return;
+      // Ensure empty state until user clicks Generate
+      input.value = '';
+      copyBtn.disabled = true;
+
+      function randomHex(bytes = 24) {
+        const arr = new Uint8Array(bytes);
+        (window.crypto || window.msCrypto).getRandomValues(arr);
+        return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      function generateKey() {
+        const key = 'sk_test_' + randomHex(24).slice(0, 32);
+        input.value = key;
+        copyBtn.disabled = false;
+        // Update helper code blocks to include the generated key
+        const preBlocks = Array.from(document.querySelectorAll('pre'));
+        preBlocks.forEach(pre => {
+          pre.innerHTML = (pre.innerHTML || '')
+            .replace(/&lt;paste_generated_key_here&gt;/g, key);
+        });
+      }
+
+      genBtn.addEventListener('click', generateKey);
+      copyBtn.addEventListener('click', async () => {
+        if (!input.value) return;
+        try {
+          await navigator.clipboard.writeText(input.value);
+          copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied';
+          setTimeout(() => (copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy'), 1200);
+        } catch {}
+      });
+
+      // Do not auto-generate. Key will be created only when user clicks Generate.
     })();
   </script>
 </body>

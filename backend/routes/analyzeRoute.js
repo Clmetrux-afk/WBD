@@ -131,8 +131,8 @@ router.get('/supported-formats', (req, res) => {
         mimeTypes: ['image/jpeg', 'image/jpg', 'image/png', 'image/tiff', 'image/bmp']
       }
     ],
-    maxFileSize: '4MB (Vercel compatible)',
-    deployment: 'Vercel optimized'
+    maxFileSize: '10MB',
+    deployment: 'General'
   });
 });
 

@@ -1,0 +1,209 @@
+openapi: 3.0.3
+info:
+  title: Healthcare Report Analyzer API
+  version: 1.0.0
+  description: |
+    REST API for uploading and analyzing healthcare reports, and for asking follow-up questions via a medical chatbot.
+    Note: Authentication is not required by default. If needed, enable x-api-key and pass it in requests.
+servers:
+  - url: http://localhost:3000
+    description: Local development
+  - url: https://YOUR_SERVICE.onrender.com
+    description: Production (replace YOUR_SERVICE with your deployment)
+paths:
+  /health:
+    get:
+      summary: Root health check
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  message:
+                    type: string
+                  timestamp:
+                    type: string
+                    format: date-time
+                  environment:
+                    type: string
+  /api/health:
+    get:
+      summary: API health check
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+                  timestamp:
+                    type: string
+                    format: date-time
+                  environment:
+                    type: string
+  /api/supported-formats:
+    get:
+      summary: List supported upload formats
+      responses:
+        '200':
+          description: Supported formats
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  formats:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        type: { type: string }
+                        extensions:
+                          type: array
+                          items: { type: string }
+                        mimeTypes:
+                          type: array
+                          items: { type: string }
+                  maxFileSize: { type: string }
+                  deployment: { type: string }
+  /api/analyze:
+    post:
+      summary: Upload and analyze a healthcare report (PDF or image)
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Analysis completed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean, example: true }
+                  message: { type: string, example: Analysis completed successfully }
+                  data:
+                    type: object
+                    properties:
+                      success: { type: boolean }
+                      extractedText: { type: string }
+                      analysis:
+                        type: object
+                        properties:
+                          summary: { type: string }
+                          keyFindings: { type: array, items: { type: string } }
+                          anomalies: { type: array, items: { type: string } }
+                          risks: { type: array, items: { type: string } }
+                          recommendations: { type: array, items: { type: string } }
+                          confidence: { type: string }
+                          documentType: { type: string }
+                          patientInfo: { type: string }
+                          date: { type: string }
+                      fileInfo:
+                        type: object
+                        properties:
+                          mimeType: { type: string }
+                          size: { type: integer }
+                          textLength: { type: integer }
+        '400':
+          description: Bad request (missing file, file too large, unsupported type)
+        '408':
+          description: Analysis timeout
+        '500':
+          description: Internal server error
+  /api/chatbot/ask:
+    post:
+      summary: Ask a question about an analyzed report
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [question, reportAnalysis]
+              properties:
+                question: { type: string }
+                reportAnalysis: { type: object }
+                extractedText: { type: string }
+                conversationHistory:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      sender: { type: string }
+                      message: { type: string }
+      responses:
+        '200':
+          description: Chatbot response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  message: { type: string }
+                  data:
+                    type: object
+                    properties:
+                      success: { type: boolean }
+                      response: { type: string }
+                      timestamp: { type: string, format: date-time }
+                      question: { type: string }
+                      reportId: { type: string }
+        '400': { description: Validation error }
+        '500': { description: Internal server error }
+  /api/chatbot/suggestions:
+    post:
+      summary: Generate follow-up question suggestions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reportAnalysis]
+              properties:
+                reportAnalysis: { type: object }
+      responses:
+        '200':
+          description: List of suggested questions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  suggestions:
+                    type: array
+                    items: { type: string }
+        '500': { description: Internal server error }
+components:
+  securitySchemes:
+    apiKeyAuth:
+      type: apiKey
+      in: header
+      name: x-api-key
+security:
+  - {}
+  - apiKeyAuth: []
+
+
