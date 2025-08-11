@@ -4,12 +4,22 @@ const { GoogleGenerativeAI } = require('@google/generative-ai');
 let genAI, model;
 
 try {
-  // Use the actual Google AI API key
-  genAI = new GoogleGenerativeAI('AIzaSyCgujTydUkPIOcjXTXVAdEyTJ49WMssmuc');
-  model = genAI.getGenerativeModel({ model: 'gemini-1.5-pro' });
-  console.log('Chatbot AI initialized successfully with Google AI API key');
+  const apiKey = process.env.GOOGLE_API_KEY
+    || process.env.GENAI_API_KEY
+    || process.env.GOOGLE_GENERATIVE_AI_API_KEY;
+
+  if (apiKey) {
+    genAI = new GoogleGenerativeAI(apiKey);
+    const modelName = process.env.GOOGLE_GENAI_MODEL || 'gemini-1.5-pro';
+    model = genAI.getGenerativeModel({ model: modelName });
+    console.log('Chatbot AI initialized successfully');
+  } else {
+    console.warn('Chatbot AI not configured: missing GOOGLE_API_KEY. Falling back to local responses.');
+    genAI = null;
+    model = null;
+  }
 } catch (error) {
-  console.warn('Google AI not properly configured for chatbot. Please check your API key.');
+  console.warn('Google AI not properly configured for chatbot.');
   console.error('Chatbot initialization error:', error.message);
   genAI = null;
   model = null;

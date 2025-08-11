@@ -1412,6 +1412,12 @@ h1 {
     overflow: hidden;
 }
 
+/* Ensure muted Bootstrap text in footer is readable on dark background */
+.footer .text-muted { color: rgba(255, 255, 255, 0.9) !important; }
+.footer p.text-muted { color: rgba(255, 255, 255, 0.95) !important; }
+.footer .small.text-muted { color: rgba(255, 255, 255, 0.85) !important; }
+.footer .text-white-50 { color: rgba(255, 255, 255, 0.7) !important; }
+
 .footer::before {
     content: '';
     position: absolute;
@@ -1437,7 +1443,7 @@ h1 {
 }
 
 .footer-logo p {
-    color: #b8c5d6;
+    color: rgba(255, 255, 255, 0.92);
     font-size: 0.95rem;
     line-height: 1.6;
 }
@@ -1990,6 +1996,21 @@ h1 {
 .btn-primary:hover {
     background-color: var(--medical-primary-dark) !important;
     border-color: var(--medical-primary-dark) !important;
+}
+
+/* Improve contrast for headings/content on primary backgrounds */
+.bg-primary h1,
+.bg-primary h2,
+.bg-primary h3,
+.bg-primary h4,
+.bg-primary h5,
+.bg-primary h6 {
+    color: #ffffff !important;
+}
+
+.bg-primary p,
+.bg-primary .lead {
+    color: rgba(255, 255, 255, 0.92) !important;
 }
 
 /* Animation classes */

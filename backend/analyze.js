@@ -7,11 +7,21 @@ const { generateDoctorVerification } = require('./doctorVerification');
 let genAI, model;
 
 try {
-  genAI = new GoogleGenerativeAI('AIzaSyCgujTydUkPIOcjXTXVAdEyTJ49WMssmuc');
-  model = genAI.getGenerativeModel({ model: 'gemini-1.5-pro' });
-  console.log('Google AI initialized successfully with API key');
+  const apiKey = process.env.GOOGLE_API_KEY
+    || process.env.GENAI_API_KEY
+    || process.env.GOOGLE_GENERATIVE_AI_API_KEY;
+  if (apiKey) {
+    genAI = new GoogleGenerativeAI(apiKey);
+    const modelName = process.env.GOOGLE_GENAI_MODEL || 'gemini-1.5-pro';
+    model = genAI.getGenerativeModel({ model: modelName });
+    console.log('Google AI initialized successfully');
+  } else {
+    console.warn('Google AI not configured: missing GOOGLE_API_KEY. Falling back to basic analysis.');
+    genAI = null;
+    model = null;
+  }
 } catch (error) {
-  console.warn('Google AI not properly configured. Please check your API key.');
+  console.warn('Google AI not properly configured.');
   genAI = null;
   model = null;
 }
