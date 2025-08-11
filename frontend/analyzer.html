@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Report Analyzer - Sanjeevani AI</title>
     <meta name="description" content="Upload and analyze your healthcare reports with AI-powered medical analysis. Get instant insights and recommendations.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="assets/favicon.ico">
     
     <!-- Bootstrap 5 CSS -->
     <link href="assets/bootstrap/bootstrap.min.css" rel="stylesheet">
@@ -42,8 +44,14 @@
                                           <li class="nav-item">
                           <a class="nav-link" href="about.html">About</a>
                       </li>
-                      
                 </ul>
+                <form class="d-flex ms-lg-3 mt-3 mt-lg-0 site-search-form" role="search" action="search.html" method="get">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="fas fa-search" aria-hidden="true"></i></span>
+                        <input class="form-control" type="search" placeholder="Search" aria-label="Search site" name="q" minlength="2" required>
+                        <button class="btn btn-outline-primary" type="submit">Search</button>
+                    </div>
+                </form>
             </div>
         </div>
     </nav>

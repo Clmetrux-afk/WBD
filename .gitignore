@@ -1,6 +1,30 @@
 ﻿# Dependencies
 node_modules/
 
+# Environment and credentials
+.env
+backend/service-account.json
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build/coverage artifacts
+dist/
+build/
+coverage/
+
+# Dependencies
+node_modules/
+
 # Logs
 npm-debug.log*
 

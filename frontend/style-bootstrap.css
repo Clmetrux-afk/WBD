@@ -1690,6 +1690,20 @@ h1 {
     box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
 }
 
+/* Site search form tweaks for consistent look */
+.site-search-form .input-group {
+  max-width: 420px;
+}
+.site-search-form .form-control {
+  border-left: 0;
+}
+.site-search-form .input-group-text {
+  border-right: 0;
+}
+.navbar .site-search-form .btn {
+  white-space: nowrap;
+}
+
 /* Footer Bottom */
 .footer-bottom {
     border-top: 1px solid rgba(255, 255, 255, 0.1);

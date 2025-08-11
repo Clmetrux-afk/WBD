@@ -22,13 +22,12 @@ const renderConfig = `services:
     name: healthcare-report-analyzer
     env: node
     plan: starter
-    buildCommand: npm install
-    startCommand: npm start
+     buildCommand: npm install
+     startCommand: node backend/server.js
     envVars:
       - key: NODE_ENV
         value: production
-      - key: PORT
-        value: 10000
+       # Render sets PORT automatically; do not override
       - key: CORS_ORIGIN
         value: https://your-app-name.onrender.com
     healthCheckPath: /health

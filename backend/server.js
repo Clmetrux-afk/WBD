@@ -89,12 +89,14 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`🚀 Healthcare Report Analyzer server running on port ${PORT}`);
-  console.log(`📱 Frontend available at: http://localhost:${PORT}`);
-  console.log(`🔍 Health check: http://localhost:${PORT}/health`);
-});
+// Start server only when run directly, not when imported (e.g., tests)
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`🚀 Healthcare Report Analyzer server running on port ${PORT}`);
+    console.log(`📱 Frontend available at: http://localhost:${PORT}`);
+    console.log(`🔍 Health check: http://localhost:${PORT}/health`);
+  });
+}
 
 module.exports = app;
 

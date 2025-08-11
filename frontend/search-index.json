@@ -1,0 +1,44 @@
+[
+  {
+    "title": "Home – Sanjeevani AI",
+    "url": "index.html",
+    "description": "AI-Powered Healthcare Report Analysis. Trusted by doctors and hospitals.",
+    "keywords": ["AI", "healthcare", "report analysis", "HIPAA", "ISO"],
+    "snippet": "Analyze your medical report with AI. Doctor-supervised, HIPAA and ISO aligned.",
+    "content": "Analyze your medical report. Upload & Secure Document. AI Analysis. Digital Signature & Recommendations. Partners include Apollo, AIIMS, Fortis, Max, Medanta."
+  },
+  {
+    "title": "Report Analyzer – Sanjeevani AI",
+    "url": "analyzer.html",
+    "description": "Upload and analyze your healthcare reports with AI-powered medical analysis.",
+    "keywords": ["upload", "analyze", "medical report", "recommendations", "risks"],
+    "snippet": "Upload PDF, JPG, PNG, TIFF, or BMP up to 10MB. Get medical-grade insights and recommendations.",
+    "content": "Drag & Drop your medical report. HIPAA compliant, ISO certified. Analysis summary, key findings, anomalies, risks, and recommendations."
+  },
+  {
+    "title": "Partners – Sanjeevani AI",
+    "url": "partners.html",
+    "description": "Partner with Sanjeevani AI to deliver AI-powered report analysis.",
+    "keywords": ["partners", "hospitals", "diagnostic labs", "integration", "compliance"],
+    "snippet": "Enterprise-ready: 99.8% accuracy, zero data retention, RBAC, audit trails.",
+    "content": "Built to earn trust and grow business. Revenue & ROI, Turnaround Time, Compliance & Security, Easy Integration, Onboarding & Support, Patient Trust."
+  },
+  {
+    "title": "About Us – Sanjeevani AI",
+    "url": "about.html",
+    "description": "Meet our distinguished medical team and learn about our platform.",
+    "keywords": ["about", "medical team", "AI training", "mission", "advisory board"],
+    "snippet": "AI trained by AIIMS specialists, 99.8% accuracy, HIPAA security.",
+    "content": "Our mission, medical advisory board (cardiology, neurology, oncology, endocrinology, radiology, pathology), training process and stats."
+  },
+  {
+    "title": "Hidden Page – Project Rationale",
+    "url": "secret.html",
+    "description": "Rationale, design choices, privacy focus, partners, and prototype note.",
+    "keywords": ["rationale", "privacy", "HIPAA", "ISO", "partners", "AI chatbot"],
+    "snippet": "Why a Healthcare Report Analyzer? Why only HTML & CSS? Elements & their purpose.",
+    "content": "Headers, HIPAA & ISO Logos, Partner Hospitals, Doctors Trust Us, Live Counter, How It Works, Privacy Highlights, Accuracy Claims, Digital Signature, Doctors’ Team, AI Chatbot, Prototype Status."
+  }
+]
+
+

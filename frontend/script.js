@@ -570,7 +570,7 @@ class HealthcareReportAnalyzer {
         }
 
         if (file.size > this.maxFileSize) {
-            this.showError(`File too large. Maximum size is ${this.formatFileSize(this.maxFileSize)} for Vercel deployment.`);
+            this.showError(`File too large. Maximum size is ${this.formatFileSize(this.maxFileSize)}.`);
             return false;
         }
 
@@ -743,8 +743,8 @@ class HealthcareReportAnalyzer {
         }
 
         // Display other analysis sections if they exist
-        if (this.findingsContent && analysis.findings) {
-            this.findingsContent.innerHTML = this.createListHTML(analysis.findings, 'fas fa-search', 'text-info');
+        if (this.findingsContent && analysis.keyFindings) {
+            this.findingsContent.innerHTML = this.createListHTML(analysis.keyFindings, 'fas fa-search', 'text-info');
         }
 
         if (this.anomaliesContent && analysis.anomalies) {
@@ -1718,6 +1718,18 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
         startSimpleCounter();
     }, 1000);
+
+    // Navbar search: submit to search.html with query param
+    document.querySelectorAll('form.site-search-form').forEach(form => {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = form.querySelector('input[name="q"]');
+            const q = (input?.value || '').trim();
+            if (!q) return;
+            const url = `search.html?q=${encodeURIComponent(q)}`;
+            window.location.href = url;
+        });
+    });
 });
 
 // Ensure counter starts when DOM is ready

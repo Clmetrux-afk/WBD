@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search – Sanjeevani AI</title>
+    <meta name="description" content="Search across Sanjeevani AI website content.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="assets/favicon.ico">
+
+    <link href="assets/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="style-bootstrap.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="fas fa-stethoscope text-primary me-2"></i>
+                <span class="fw-bold">Sanjeevani AI</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="analyzer.html">Report Analyzer</a></li>
+                    <li class="nav-item"><a class="nav-link" href="partners.html">Partners</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                </ul>
+                <form class="d-flex ms-lg-3 mt-3 mt-lg-0 site-search-form" role="search" action="search.html" method="get">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="fas fa-search" aria-hidden="true"></i></span>
+                        <input class="form-control" type="search" placeholder="Search" aria-label="Search site" name="q" id="siteSearchInput" minlength="2" required>
+                        <button class="btn btn-outline-primary" type="submit">Search</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 120px; padding-bottom: 40px;">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="section-title text-center mb-4">
+                    <h1 class="display-6 fw-bold">Search</h1>
+                    <p class="text-muted" id="searchSummary">Find content across the site</p>
+                </div>
+
+                <div id="searchStatus" class="alert alert-info d-none" role="status">
+                    <i class="fas fa-circle-notch fa-spin me-2"></i> Searching...
+                </div>
+
+                <div id="searchResults" class="row g-3"></div>
+
+                <div id="noResults" class="text-center text-muted d-none mt-4">
+                    <i class="fas fa-search fa-2x mb-3"></i>
+                    <p>No results found. Try different keywords.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer text-white py-5">
+        <div class="container">
+            <div class="row g-4 align-items-stretch mb-4">
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="fw-bold text-primary mb-2"><i class="fas fa-heartbeat me-2"></i>Sanjeevani AI</h4>
+                    <p class="text-muted small mb-3">Clinical‑grade AI for medical report analysis. Built with privacy‑first design.</p>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="mb-1"><i class="fas fa-shield-check text-success me-2"></i>HIPAA & ISO aligned processes</li>
+                        <li class="mb-1"><i class="fas fa-user-md text-primary me-2"></i>Doctor‑supervised outputs</li>
+                        <li><i class="fas fa-lock text-warning me-2"></i>No data retention by default</li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h6 class="text-uppercase text-white-50 mb-3">Quick Links</h6>
+                    <div class="row small">
+                        <div class="col-6 d-flex flex-column gap-2">
+                            <a href="index.html" class="text-white text-decoration-none">Home</a>
+                            <a href="analyzer.html" class="text-white text-decoration-none">Report Analyzer</a>
+                            <a href="partners.html" class="text-white text-decoration-none">Partners</a>
+                            <a href="about.html" class="text-white text-decoration-none">About</a>
+                        </div>
+                        <div class="col-6 d-flex flex-column gap-2">
+                            <a href="#" class="text-white text-decoration-none">Privacy Policy</a>
+                            <a href="#" class="text-white text-decoration-none">Terms of Service</a>
+                            <a href="#" class="text-white text-decoration-none">Data Protection</a>
+                            <a href="#" class="text-white text-decoration-none">Cookies</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 d-flex align-items-center">
+                    <div class="w-100 d-flex align-items-center gap-3 justify-content-lg-end">
+                        <div class="footer-map">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3494.518450689276!2d76.53961567529767!3d28.853193475544874!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d84ddac3da907%3A0x79ac48492e89ec85!2sIndian%20Institute%20Of%20Management%E2%80%93Rohtak%20(IIM%E2%80%93Rohtak)!5e0!3m2!1sen!2sin!4v1754856869906!5m2!1sen!2sin" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Sanjeevani AI Office Location"></iframe>
+                        </div>
+                        <a href="secret.html" class="btn btn-outline-light">Secret Page</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-3">
+                        <div class="copyright-info">
+                            <p class="mb-0"><i class="fas fa-copyright me-1"></i> 2024 Sanjeevani AI. All rights reserved.</p>
+                            <p class="mb-0 text-muted small">Made with <i class="fas fa-heart text-danger"></i> for better healthcare</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="footer-stats text-end">
+                            <div class="stat-item"><i class="fas fa-users text-primary"></i><span> 2M+ Users Trust Us</span></div>
+                            <div class="stat-item"><i class="fas fa-file-medical text-success"></i><span> 2.4M+ Reports Analyzed</span></div>
+                            <div class="stat-item"><i class="fas fa-star text-warning"></i><span> 4.9/5 Rating</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="search.js"></script>
+</body>
+</html>
+
+

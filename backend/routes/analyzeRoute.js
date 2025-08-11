@@ -228,7 +228,7 @@ router.use((error, req, res, next) => {
     if (error.code === 'LIMIT_FILE_SIZE') {
       return res.status(400).json({
         success: false,
-        error: 'File too large. Maximum size is 4MB for Vercel deployment.'
+        error: 'File too large. Maximum size is 10MB.'
       });
     }
   }
