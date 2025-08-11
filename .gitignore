@@ -6,44 +6,25 @@ node_modules/
 backend/service-account.json
 
 # Logs
+logs/
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-*.log
+pnpm-debug.log*
 
-# OS / Editor junk
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
-
-# Build/coverage artifacts
-dist/
-build/
-coverage/
-
-# Dependencies
-node_modules/
-
-# Logs
-npm-debug.log*
-
-# Env & credentials
-.env
-backend/service-account.json
-
-# OS / Editor
+# OS / Editor noise
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
 
 # Build artifacts
-dist/
-build/
 coverage/
+dist/
+.next/
+out/
 
-# Misc
-.cache/
-.parcel-cache/
-.turbo/
+# Local tooling
+.fly/
+.vercel/

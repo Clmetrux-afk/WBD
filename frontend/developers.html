@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developers | Sanjeevani AI</title>
+  <meta name="description" content="Sanjeevani AI developer docs: REST API and simple SDK examples to integrate medical report analysis." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link href="assets/bootstrap/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="style-bootstrap.css" rel="stylesheet" />
+  <style>
+    /* Clean, consistent code blocks with top toolbar bar */
+    pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      overflow: auto;
+      background: #f8f9fa;
+    }
+    /* Open snippets with toolbar above the code */
+    .code-wrapper { margin-bottom: 1rem; }
+    .code-toolbar-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: .5rem;
+      background: #f8f9fa;
+      border: 1px solid #e9ecef;
+      border-bottom: 0;
+      border-radius: .375rem .375rem 0 0;
+      padding: .5rem .5rem;
+    }
+    .code-wrapper pre { margin: 0; padding: 1rem; border: 1px solid #e9ecef; border-top: 0; border-radius: 0 0 .375rem .375rem; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <i class="fas fa-stethoscope text-primary me-2"></i>
+        <span class="fw-bold">Sanjeevani AI</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="analyzer.html">Report Analyzer</a></li>
+          <li class="nav-item"><a class="nav-link" href="partners.html">Partners</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link active" href="developers.html">Developers</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="py-5" style="margin-top: 72px;">
+    <section class="py-4">
+      <div class="container">
+        <h1 class="display-5 fw-bold mb-3">Developer Integration</h1>
+        <p class="text-muted lead mb-4" style="font-family: 'Inter', sans-serif; font-weight: 400;">Simple REST API to submit medical reports and receive structured analysis. Use our ready snippets to integrate in minutes.</p>
+
+        <!-- Step-by-step Integration Guide -->
+        <div class="row g-4 mb-2">
+          <div class="col-12">
+            <div class="card h-100">
+              <div class="card-header bg-primary text-white"><i class="fas fa-list-check me-2"></i>Integration Guide</div>
+              <div class="card-body">
+                <ol class="mb-0">
+                  <li class="mb-2"><strong>Get your Base URL</strong>: local <code>http://localhost:3000</code> or your hosted URL (e.g., <code>https://YOUR_SERVICE.onrender.com</code>).</li>
+                  <li class="mb-2"><strong>Choose Authentication</strong>: Demo is open. For production, request an API key and send <code>Authorization: Bearer YOUR_API_KEY</code>.</li>
+                  <li class="mb-2"><strong>Prepare the File</strong>: PDF/JPG/PNG/TIFF/BMP, ≤ 10MB. Name the form field <code>file</code>.</li>
+                  <li class="mb-2"><strong>Call Analyze</strong>: <code>POST /api/analyze</code> with <em>multipart/form-data</em>. See Quick Start snippets below.</li>
+                  <li class="mb-2"><strong>Use the Response</strong>: Read <code>analysis.summary</code>, <code>keyFindings</code>, <code>risks</code>, <code>recommendations</code>. Persist <code>reportId</code> for audit and chatbot context.</li>
+                  <li class="mb-2"><strong>Chatbot (optional)</strong>: <code>POST /api/chatbot/ask</code> with the previous analysis to get concise answers for your users.</li>
+                  <li class="mb-2"><strong>Webhooks (optional)</strong>: For async/batch flows, provide a webhook URL and shared secret. Verify <code>X-SJA-Signature</code> (HMAC SHA‑256) on raw body.</li>
+                  <li class="mb-2"><strong>Handle Errors</strong>: Implement retries on 5xx/timeouts and handle statuses (400/401/408/413/415). See Errors & Status Codes below.</li>
+                  <li class="mb-2"><strong>Security</strong>: Store API keys server‑side; never expose them in browser apps. Log only non‑PHI where possible.</li>
+                  <li class="mb-0"><strong>Go Live</strong>: Set CORS (optional), monitor <code>/health</code>, and track request IDs in logs for support.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="card h-100">
+              <div class="card-header bg-primary text-white"><i class="fas fa-plug me-2"></i>Quick Start</div>
+              <div class="card-body">
+                <p class="mb-2"><strong>Endpoint</strong></p>
+                <pre class="bg-light p-3 rounded small mb-3">POST /api/analyze  (multipart/form-data, field: file)</pre>
+                <p class="mb-2"><strong>cURL</strong></p>
+                <pre class="bg-light p-3 rounded small mb-3">curl -X POST \
+  -F "file=@/path/to/report.pdf" \
+  https://YOUR_SERVICE.onrender.com/api/analyze</pre>
+                <p class="mb-2"><strong>JavaScript (fetch)</strong></p>
+                <pre class="bg-light p-3 rounded small mb-3">const form = new FormData();
+form.append('file', file);
+const res = await fetch('https://YOUR_SERVICE.onrender.com/api/analyze', { method: 'POST', body: form });
+const data = await res.json();</pre>
+                <p class="mb-2"><strong>Python (requests)</strong></p>
+                <pre class="bg-light p-3 rounded small">import requests
+files = { 'file': open('report.pdf','rb') }
+r = requests.post('https://YOUR_SERVICE.onrender.com/api/analyze', files=files)
+print(r.json())</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="card h-100">
+              <div class="card-header bg-primary text-white"><i class="fas fa-code me-2"></i>Response Model</div>
+              <div class="card-body">
+                <pre class="bg-light p-3 rounded small mb-3">{
+  "success": true,
+  "reportId": "REP-...",
+  "extractedText": "first 500 chars...",
+  "analysis": {
+    "summary": "...",
+    "keyFindings": ["..."],
+    "anomalies": ["..."],
+    "risks": ["..."],
+    "recommendations": ["..."],
+    "confidence": "High|Medium|Low",
+    "documentType": "...",
+    "patientInfo": "...",
+    "date": "..."
+  },
+  "doctorVerification": { /* optional */ }
+}</pre>
+                <ul class="small text-muted mb-0">
+                  <li>Accepted types: PDF, JPG, PNG, TIFF, BMP</li>
+                  <li>Max size: 10MB</li>
+                  <li>Timeouts: ~25s per file</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-6">
+            <div class="card h-100">
+              <div class="card-header bg-primary text-white"><i class="fas fa-robot me-2"></i>Chatbot (optional)</div>
+              <div class="card-body">
+                <p class="mb-2">Ask questions about the analyzed report.</p>
+                <pre class="bg-light p-3 rounded small mb-3">POST /api/chatbot/ask
+Content-Type: application/json
+{
+  "question": "What does low hemoglobin mean?",
+  "reportAnalysis": { /* data returned from /api/analyze */ },
+  "extractedText": "...",
+  "conversationHistory": []
+}</pre>
+                <p class="small text-muted mb-0">If AI is not configured, the service returns a safe fallback response.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="card h-100">
+              <div class="card-header bg-primary text-white"><i class="fas fa-shield-alt me-2"></i>Auth & Usage</div>
+              <div class="card-body">
+                <ul class="mb-3">
+                  <li><strong>Auth</strong>: Demo endpoints are open. For production keys and SLAs, contact support.</li>
+                  <li><strong>CORS</strong>: Same-origin on our hosted domain; server allows Render domains by default.</li>
+                  <li><strong>Privacy</strong>: No data retention by default; submit only necessary information.</li>
+                </ul>
+                <a class="btn btn-outline-primary" href="mailto:support@healthcareanalyzer.com">
+                  <i class="fas fa-envelope me-2"></i>Request Production Access
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Security & Integration Options -->
+        <div class="row g-4 mt-1">
+          <div class="col-lg-6">
+            <div class="card h-100">
+              <div class="card-header bg-primary text-white"><i class="fas fa-key me-2"></i>API Keys (production)</div>
+              <div class="card-body">
+                <p class="mb-2">Send your key via Authorization header. Keys are issued on request.</p>
+                <pre class="bg-light p-3 rounded small mb-3">Authorization: Bearer YOUR_API_KEY</pre>
+                <p class="mb-2"><strong>JavaScript (fetch) with auth</strong></p>
+                <pre class="bg-light p-3 rounded small mb-3">const form = new FormData();
+form.append('file', file);
+const res = await fetch('https://YOUR_SERVICE.onrender.com/api/analyze', {
+  method: 'POST',
+  headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+  body: form
+});
+const data = await res.json();</pre>
+                <p class="small text-muted mb-0">Contact <a href="mailto:support@healthcareanalyzer.com">support@healthcareanalyzer.com</a> to obtain API keys and rate limits.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="card h-100">
+              <div class="card-header bg-primary text-white"><i class="fas fa-webhook me-2"></i>Webhooks (optional)</div>
+              <div class="card-body">
+                <p class="mb-2">Use synchronous responses by default. For async workflows, register a webhook to receive results when ready.</p>
+                <ol class="small">
+                  <li>Expose an HTTPS endpoint in your system, e.g., <code>POST https://your.app/webhooks/analysis</code></li>
+                  <li>Share the endpoint and secret with us. We’ll deliver results with an HMAC signature header.</li>
+                </ol>
+                <p class="mb-2"><strong>Delivery payload</strong></p>
+                <pre class="bg-light p-3 rounded small mb-3">POST /webhooks/analysis
+Headers:
+  X-SJA-Signature: sha256=HEX_DIGEST
+Body (JSON): same schema as /api/analyze response</pre>
+                <p class="mb-2"><strong>Node.js verify sample</strong></p>
+                <pre class="bg-light p-3 rounded small">const crypto = require('crypto');
+function isValid(signature, body, secret) {
+  const h = crypto.createHmac('sha256', secret).update(body).digest('hex');
+  return signature === `sha256=${h}`;
+}</pre>
+                <p class="mb-2"><strong>Express handler (verify HMAC on raw body)</strong></p>
+                <pre class="bg-light p-3 rounded small">const express = require('express');
+const crypto = require('crypto');
+const app = express();
+
+// Use raw body ONLY for this route to compute HMAC correctly
+app.post('/webhooks/analysis', express.raw({ type: 'application/json' }), (req, res) => {
+  const signature = req.header('X-SJA-Signature') || '';
+  const secret = process.env.WEBHOOK_SECRET;
+  const rawBody = req.body; // Buffer
+
+  const digest = 'sha256=' + crypto.createHmac('sha256', secret).update(rawBody).digest('hex');
+  if (signature !== digest) return res.status(401).send('invalid signature');
+
+  const payload = JSON.parse(rawBody.toString('utf8'));
+  console.log('Analysis result received:', payload.reportId);
+  // TODO: persist payload, trigger workflows, etc.
+  return res.sendStatus(200);
+});
+
+// For other JSON routes
+app.use(express.json());
+
+app.listen(3000, () => console.log('Webhook server listening on 3000'));</pre>
+                <p class="small text-muted mb-0">Webhooks are enabled on request. Retries with exponential backoff; respond 2xx to acknowledge.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Additional Developer Guidance -->
+    <section class="py-2">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="card h-100">
+              <div class="card-header bg-primary text-white"><i class="fas fa-triangle-exclamation me-2"></i>Errors & Status Codes</div>
+              <div class="card-body">
+                <ul class="small mb-3">
+                  <li><strong>200</strong> Success: analysis returned in-body</li>
+                  <li><strong>400</strong> Bad Request: missing file, unsupported type, or file too large (max 10MB)</li>
+                  <li><strong>401</strong> Unauthorized: invalid/missing API key (production)</li>
+                  <li><strong>408</strong> Request Timeout: processing exceeded time limit</li>
+                  <li><strong>413</strong> Payload Too Large: reduce file size</li>
+                  <li><strong>415</strong> Unsupported Media Type: only PDF/JPG/PNG/TIFF/BMP</li>
+                  <li><strong>500</strong> Server Error: retry with backoff; contact support if persistent</li>
+                </ul>
+                <p class="mb-2"><strong>Error payload (example)</strong></p>
+                <pre class="bg-light p-3 rounded small mb-0">{
+  "success": false,
+  "error": "File too large. Maximum size is 10MB.",
+  "fileInfo": { "mimeType": "application/pdf", "size": 12345678 }
+}</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="card h-100">
+              <div class="card-header bg-primary text-white"><i class="fas fa-toolbox me-2"></i>Mini SDKs</div>
+              <div class="card-body">
+                <p class="mb-2"><strong>Node/TypeScript (Node ≥18)</strong></p>
+                <pre class="bg-light p-3 rounded small mb-3">export async function analyzeReport(file, baseUrl, apiKey) {
+  const form = new FormData();
+  form.append('file', file);
+  const res = await fetch(`${baseUrl}/api/analyze`, {
+    method: 'POST',
+    headers: apiKey ? { Authorization: `Bearer ${apiKey}` } : {},
+    body: form
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}</pre>
+                <p class="mb-2"><strong>Python</strong></p>
+                <pre class="bg-light p-3 rounded small mb-0">import requests
+def analyze_report(path, base_url, api_key=None):
+    with open(path, 'rb') as f:
+        headers = { 'Authorization': f'Bearer {api_key}' } if api_key else {}
+        r = requests.post(f"{base_url}/api/analyze", files={'file': f}, headers=headers, timeout=30)
+        r.raise_for_status()
+        return r.json()</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-1">
+          <div class="col-lg-12">
+            <div class="card h-100">
+              <div class="card-header bg-primary text-white"><i class="fas fa-lightbulb me-2"></i>Best Practices</div>
+              <div class="card-body">
+                <ul class="mb-0">
+                  <li>Prefer synchronous API for small files; use Webhooks for batch/async flows.</li>
+                  <li>Retry on 5xx or network errors with exponential backoff (e.g., 1s, 2s, 4s, max 3–5 retries).</li>
+                  <li>Keep files ≤ 10MB; compress images/PDFs where possible.</li>
+                  <li>Store API keys securely (server-side); do not embed in client apps.</li>
+                  <li>Validate <code>documentType</code>, <code>keyFindings</code>, and <code>confidence</code> before autosaving results.</li>
+                  <li>For webhooks, verify <code>X-SJA-Signature</code> using your shared secret before processing.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer text-white py-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <p class="mb-0">© 2024 Sanjeevani AI — Developer Portal</p>
+        </div>
+        <div class="col-md-6 text-md-end text-start small text-muted">
+          <span>Medical‑grade analysis • Privacy‑first • HIPAA mindful</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/bootstrap/bootstrap.bundle.min.js"></script>
+  <script>
+    // Ensure all <pre> stay open with a simple toolbar above each
+    (function () {
+      const pres = Array.from(document.querySelectorAll('main pre'));
+      pres.forEach((pre, index) => {
+        const fileName = pre.getAttribute('data-filename') || `snippet-${index + 1}.txt`;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'code-wrapper';
+        const toolbar = document.createElement('div');
+        toolbar.className = 'code-toolbar-bar';
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'btn btn-sm btn-outline-secondary me-2';
+        copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+        copyBtn.addEventListener('click', async () => {
+          try {
+            const text = pre.innerText || pre.textContent || '';
+            await navigator.clipboard.writeText(text);
+            copyBtn.innerHTML = '<i class="fas fa-check"></i> Copied';
+            setTimeout(() => (copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy'), 1200);
+          } catch {
+            copyBtn.innerHTML = '<i class="fas fa-times"></i> Failed';
+            setTimeout(() => (copyBtn.innerHTML = '<i class="fas fa-copy"></i> Copy'), 1500);
+          }
+        });
+
+        const downloadBtn = document.createElement('button');
+        downloadBtn.type = 'button';
+        downloadBtn.className = 'btn btn-sm btn-outline-secondary';
+        downloadBtn.innerHTML = '<i class="fas fa-download"></i> Download';
+        downloadBtn.addEventListener('click', () => {
+          const text = pre.innerText || pre.textContent || '';
+          const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = fileName; document.body.appendChild(a); a.click();
+          document.body.removeChild(a); URL.revokeObjectURL(url);
+        });
+
+        toolbar.appendChild(copyBtn);
+        toolbar.appendChild(downloadBtn);
+        pre.parentNode.insertBefore(wrapper, pre);
+        wrapper.appendChild(toolbar);
+        wrapper.appendChild(pre);
+      });
+    })();
+  </script>
+</body>
+</html>
